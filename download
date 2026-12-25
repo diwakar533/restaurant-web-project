@@ -1,0 +1,14 @@
+.venv/
+*.db*
+.env
+__pycache__/
+.pytest_cache/
+instance/
+*.eml
+*.log
+.env.*
+*.sqlite*
+.dineflow-private.json
+.dineflow-mail/
+*.zip
+venv/

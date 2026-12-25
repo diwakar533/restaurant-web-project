@@ -1,0 +1,19 @@
+DineFlow 3.0 • Flask, SQLite and Netlify
+Use a new free account on www.pythonanywhere.com (US service). The script assumes your default free domain, username.pythonanywhere.com.
+
+1. Upload DineFlow_Backend.zip directly under Files in your home directory.
+2. Consoles > Bash. Paste this one line.
+cd ~ && unzip -n DineFlow_Backend.zip && bash dineflow/setup_host.sh
+
+Choose a new private staff password at least 12 characters long. Typing stays invisible. No passwords go to Netlify. This is a first-time install. Existing files are skipped.
+3. Web > Add a new web app > Manual configuration > Python 3.12.
+4. Paste the full Virtualenv path printed in the console into the Virtualenv field.
+5. Open the WSGI configuration file for this new app and replace the default example with the following two lines.
+
+from pathlib import Path
+exec((Path.home() / "dineflow" / "pa_entry.py").read_text())
+
+6. Save. Switch on Force HTTPS. Reload. Open the health URL printed by setup. Check for status ok. Also check the homepage. Keep the Flask URL private until you are ready to share. The backend URL is reachable even if the Netlify page is private.
+7. PythonAnywhere Files > download Netlify_Live.zip. In your existing Netlify app, select Drop new files and upload ONLY Netlify_Live.zip. The generated package contains the static assets and two proxy rules. Never put the backend archive, private settings or database into Netlify Drop.
+8. Visit /api/health and / on your Netlify address. Test with fictional details. Register, select a table and book. Refresh the page and confirm the request is in My bookings. Ask a second browser profile with Netlify access to sign in to /admin, confirm, then refresh the receipt and test /admin/check-in. Use the same domain throughout. The QR is accepted only in the arrival window. A private Netlify app requires team access, including for your other browser.
+9. To allow visitors, use Project configuration > General > Visitor access > Project visibility. Change only the intended project. Verify the link in a signed-out window. Leave this as a portfolio demo. No real customer information or production use. Keep a backup of ~/dineflow/dineflow_v2.db and renew the free web app before expiry. Previous local reservations are not imported. Email previews stay under ~/.dineflow-mail. The example site has no external email credentials.

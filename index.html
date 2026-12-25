@@ -25,17 +25,23 @@ footer{background:#111b14;color:#e8e8df;padding:35px 0}.footer-inner{display:fle
 .reveal{animation:rise .65s both}@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
 @media(max-width:900px){.nav-links{gap:15px}.nav-links a:not(.nav-cta){display:none}.menu-grid{grid-template-columns:repeat(2,1fr)}.about-grid,.booking-grid{gap:35px}.trust-row{grid-template-columns:1fr}.gallery-grid{grid-template-rows:170px 170px}.review-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.container{width:min(100% - 28px,1160px)}.nav{height:68px}.nav-links{gap:10px}.nav-cta{padding:10px 12px;font-size:.82rem}.hero{padding:20px 0 45px}.hero-card{min-height:540px;border-radius:22px}.hero-copy{padding:28px 23px}.floating-food{right:8%;top:5%}.leaf-decor{right:5%;bottom:2%}.section{padding:70px 0}.about-grid,.booking-grid,.contact-grid,.special-banner{grid-template-columns:1fr}.about-image{height:340px}.image-note{right:8px}.menu-grid,.review-grid{grid-template-columns:1fr}.dish img{height:230px}.special-banner img{min-height:240px;max-height:300px}.gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:170px 170px 170px}.gallery-grid img:first-child{grid-row:span 2}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.booking-grid{gap:18px}.booking-aside .booking-art{font-size:2.7rem;margin:15px 0}.footer-inner{align-items:flex-start;flex-direction:column}}
+.nav-links{gap:19px}.account{font-weight:700}.nav-links .account{display:inline-block!important}
+@media(max-width:1050px){.nav-links a:not(.nav-cta):not(.account){display:none}}
+@media(max-width:640px){.nav,.nav-links{gap:9px}.nav-links{font-size:12px}.nav-cta{padding:9px}.nav-cta span,.brand-mark{display:none}.brand{font-size:20px}}
+@media(max-width:360px){.nav-cta{font-size:11px}.brand{font-size:17px}}
 </style>
-</head>
+<link rel="stylesheet" href="/static/dining.css"></head>
 <body>
 <header>
   <div class="container nav">
     <a class="brand" href="#home" aria-label="DineFlow home"><span class="brand-mark">D</span>DineFlow</a>
     <nav class="nav-links" aria-label="Main navigation">
       <a href="#about">Our Story</a><a href="#menu">Menu</a><a href="#specials">Specials</a><a href="#gallery">Gallery</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a>
+      <a class="account" href="{{ '/bookings' if session.customer_id else '/admin' if session.admin_logged_in else '/login' }}">{{'My bookings' if session.customer_id else 'Dashboard' if session.admin_logged_in else 'Sign in'}}</a>
       <a class="btn nav-cta" href="#booking">Book a Table <span>↗</span></a>
     </nav>
   </div>
+ <nav class="subnav" aria-label="Explore"><a href="#about">Our Story</a><a href="#menu">Menu</a><a href="#specials">Specials</a><a href="#gallery">Gallery</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a></nav>
 </header>
 <main>
 <section id="home" class="hero">
@@ -46,7 +52,7 @@ footer{background:#111b14;color:#e8e8df;padding:35px 0}.footer-inner{display:fle
         <span class="eyebrow">Fresh ingredients · Thoughtful cooking</span>
         <h1>A little more<br>flavour. A lot more <em>feeling.</em></h1>
         <p>Gather around the table for comforting favourites, seasonal plates, and the kind of hospitality that makes an ordinary evening feel special.</p>
-        <div class="hero-actions"><a class="btn" href="#booking">Reserve your table <span>↗</span></a><a class="btn btn-outline" href="#menu">Explore the menu</a></div>
+        <div class="hero-actions"><a class="btn" href="#booking">Check table availability <span>↗</span></a><a class="btn btn-outline" href="#menu">Explore the menu</a></div>
         <div class="hero-note"><span>✦</span> Made with care, served with warmth.</div>
       </div>
       <span class="floating-food" aria-hidden="true">🥥</span><span class="leaf-decor" aria-hidden="true">🌿</span>
@@ -66,19 +72,7 @@ footer{background:#111b14;color:#e8e8df;padding:35px 0}.footer-inner{display:fle
  </div>
 </section>
 
-<section id="menu" class="section menu-section">
- <div class="container"><div class="section-head"><span class="eyebrow">From our kitchen</span><h2>A menu made for good moments.</h2><p>A small sample menu for the DineFlow demo. Prices and dishes can be edited to match the restaurant you want to present.</p></div>
-  <div class="menu-grid">
-   <article class="dish"><img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=80" alt="Fresh seasonal salad"><div class="dish-body"><div class="dish-top"><h3>Garden Bowl</h3><span class="price">₹249</span></div><p>Crisp greens, seasonal vegetables, toasted seeds and a bright house dressing.</p><span class="tag">Fresh & light</span></div></article>
-   <article class="dish"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=700&q=80" alt="Freshly baked pizza"><div class="dish-body"><div class="dish-top"><h3>House Special Pizza</h3><span class="price">₹349</span></div><p>Golden crust, rich tomato, melted cheese and a handful of fresh herbs.</p><span class="tag">Guest favourite</span></div></article>
-   <article class="dish"><img src="https://images.unsplash.com/photo-1547592180-84f4b8f0d8f0?auto=format&fit=crop&w=700&q=80" alt="Comforting bowl of food"><div class="dish-body"><div class="dish-top"><h3>Chef's Comfort Bowl</h3><span class="price">₹289</span></div><p>A hearty, comforting bowl with fragrant spices and a fresh finish.</p><span class="tag">Made with care</span></div></article>
-  </div>
- </div>
-</section>
-
-<section id="specials" class="section">
- <div class="container"><div class="special-banner"><img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1000&q=85" alt="Sharing platter fresh from the grill"><div class="special-copy"><span class="eyebrow">A little something special</span><h3>The table is better when everyone gets a taste.</h3><p>Make it a sharing evening with a chef-inspired platter, seasonal sides and something sweet to finish. Ask the team about today's special when you visit.</p><a class="btn" href="#booking">Book for your group ↗</a></div></div></div>
-</section>
+{% include "menu.html" %}
 
 <section id="gallery" class="section">
  <div class="container"><div class="section-head"><span class="eyebrow">A look around</span><h2>Little moments from the table.</h2><p>Good food, warm lighting, and details that make a meal feel like an occasion.</p></div>
@@ -93,28 +87,44 @@ footer{background:#111b14;color:#e8e8df;padding:35px 0}.footer-inner{display:fle
 </section>
 
 <section id="reviews" class="section reviews">
- <div class="container"><div class="section-head"><span class="eyebrow">Kind words</span><h2>Good meals stay with you.</h2><p>Sample testimonials for the project demo. Replace these with real customer reviews before publishing.</p></div>
+ <div class="container"><div class="section-head"><span class="eyebrow">Kind words</span><h2>Good meals stay with you.</h2><p>Five sample reviews from our demo restaurant.</p></div>
   <div class="review-grid">
    <article class="review"><div class="stars">★★★★★</div><blockquote>“A relaxed atmosphere, thoughtful service and food that feels freshly made. A lovely place to spend an evening.”</blockquote><strong>Priya R.</strong><small>Sample customer review</small></article>
    <article class="review"><div class="stars">★★★★★</div><blockquote>“The menu has something for everyone, and booking a table is simple. Would happily visit again.”</blockquote><strong>Arun K.</strong><small>Sample customer review</small></article>
    <article class="review"><div class="stars">★★★★★</div><blockquote>“We came as a group and enjoyed sharing different dishes. Warm service made the whole experience better.”</blockquote><strong>Meera S.</strong><small>Sample customer review</small></article>
+   <article class="review"><div class="stars">★★★★★</div><blockquote>“We picked a garden table for four. The mint lime cooler was just right for a warm evening.”</blockquote><strong>Divya M.</strong><small>Sample customer review</small></article>
+   <article class="review"><div class="stars">★★★★☆</div><blockquote>“Loved the pepper prawns and the quiet spot by the window. I’d come back for the kulfi.”</blockquote><strong>Karthik V.</strong><small>Sample customer review</small></article>
   </div>
  </div>
 </section>
 
 <section id="booking" class="section booking">
  <div class="container booking-grid">
-  <div class="booking-aside"><div class="section-head"><span class="eyebrow">Your table is waiting</span><h2>Let's make a little room for you.</h2><p>Send a reservation request and our team can review it. Your booking remains pending until confirmed by the restaurant.</p></div><div class="booking-art" aria-hidden="true">🥥 🌿 🍲</div><ul><li>Choose your preferred date and time.</li><li>Tell us how many guests are joining.</li><li>Submit once — your request is saved in the system.</li></ul></div>
+  <div class="booking-aside"><div class="section-head"><span class="eyebrow">Your table is waiting</span><h2>Let's make a little room for you.</h2><p>Send a reservation request and our team can review it. Your booking remains pending until confirmed by the restaurant.</p></div><ol class="steps"><li>Check available tables for your date and party size.</li><li>Choose a table or let us find the closest fit.</li><li>Open your digital receipt. Once confirmed, show your QR at the entrance.</li></ol></div>
   <div class="booking-card">
+   <p style="margin-bottom:18px;color:#29402c">{% if session.customer_id %}Track requests in <a style="text-decoration:underline" href="/bookings">My bookings</a>.{% else %}<a style="text-decoration:underline" href="/login">Sign in</a> before booking to track or cancel your request, or continue as a guest.{% endif %}</p>
    <form id="reservation-form">
     <div class="form-grid">
-     <div class="field full"><label for="restaurant_name">Restaurant</label><input id="restaurant_name" name="restaurant_name" value="DineFlow" readonly></div>
-     <div class="field"><label for="name">Your name</label><input id="name" name="name" placeholder="Full name" required maxlength="100" autocomplete="name"></div>
-     <div class="field"><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" placeholder="e.g. 9876543210" required autocomplete="tel"></div>
-     <div class="field full"><label for="email">Email address</label><input id="email" name="email" type="email" placeholder="you@example.com" required autocomplete="email"></div>
      <div class="field"><label for="date">Booking date</label><input id="date" name="date" type="date" required></div>
      <div class="field"><label for="time">Booking time</label><select id="time" name="time" required><option value="">Choose a time</option><option value="17:00">5:00 PM</option><option value="17:30">5:30 PM</option><option value="18:00">6:00 PM</option><option value="18:30">6:30 PM</option><option value="19:00">7:00 PM</option><option value="19:30">7:30 PM</option><option value="20:00">8:00 PM</option><option value="20:30">8:30 PM</option><option value="21:00">9:00 PM</option></select></div>
      <div class="field full"><label for="guests">Number of guests</label><select id="guests" name="guests" required><option value="">Select guests</option><option value="1">1 guest</option><option value="2">2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option><option value="5">5 guests</option><option value="6">6 guests</option><option value="7">7 guests</option><option value="8">8 guests</option></select></div>
+     <div class="field full"><label for="area">Dining area</label><select id="area" name="area"><option value="">Any area</option>{% for z in zones %}<option>{{z}}</option>{% endfor %}</select></div>
+    </div>
+    <button id="check" type="button" class="btn btn-dark form-submit">Check table availability</button>
+    <p id="availability" role="status"></p>
+    <div id="plan" hidden>
+    <div class="legend"><span>Available</span><span>Reserved</span><span>Selected</span><span>Too small</span></div>
+    <div id="floor"></div>
+    <input type="hidden" name="table_id" value="">
+    <button type="button" id="auto">Auto assign · best fit</button>
+    <p id="choice" role="status"></p>
+    </div>
+    <h3 class="details">Your details</h3>
+    <div class="form-grid">
+     <div class="field full"><label for="restaurant_name">Restaurant</label><input id="restaurant_name" name="restaurant_name" value="DineFlow" readonly></div>
+     <div class="field"><label for="name">Your name</label><input id="name" name="name" value="{{session.name}}" placeholder="Full name" required maxlength="100" autocomplete="name"></div>
+     <div class="field"><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" placeholder="e.g. 9876543210" required autocomplete="tel"></div>
+     <div class="field full"><label for="email">Email address</label><input id="email" name="email" {% if session.customer_id %}value="{{session.email}}" readonly{% endif %} type="email" placeholder="you@example.com" required autocomplete="email"></div>
     </div>
     <button class="btn btn-dark form-submit" id="booking-submit" type="submit">Send reservation request ↗</button>
     <div id="booking-message" class="form-message" role="status" aria-live="polite"></div>
@@ -125,55 +135,18 @@ footer{background:#111b14;color:#e8e8df;padding:35px 0}.footer-inner{display:fle
 
 <section id="contact" class="section">
  <div class="container contact-grid">
-  <div><div class="section-head"><span class="eyebrow">Come say hello</span><h2>Find your way to the table.</h2><p>This demo uses a Google Maps search for DineFlow instead of an embedded map. You can change the search to the actual restaurant location later.</p></div>
+  <div><div class="section-head"><span class="eyebrow">Come say hello</span><h2>Find your way to the table.</h2><p>Dinner is served every evening. Allow 90 minutes for your visit.</p></div>
    <div class="contact-card">
-    <div class="contact-row"><div class="contact-icon">📍</div><div><strong>Location</strong><span>Search DineFlow or your chosen restaurant in Maps</span></div></div>
-    <div class="contact-row"><div class="contact-icon">🕰️</div><div><strong>Opening hours</strong><span>Daily · 5:00 PM – 10:00 PM (demo hours)</span></div></div>
-    <div class="contact-row"><div class="contact-icon">☎</div><div><strong>Reservations</strong><span>Use the online booking form and await confirmation</span></div></div>
+    <div class="contact-row"><div class="contact-icon">📍</div><div><strong>Location</strong><span>DineFlow · Google Maps</span></div></div>
+    <div class="contact-row"><div class="contact-icon">🕰️</div><div><strong>Opening hours</strong><span>Daily · 5:00 PM – 10:30 PM (last seating at 9 PM)</span></div></div>
+    <div class="contact-row"><div class="contact-icon">☎</div><div><strong>Reservations</strong><span>Show your confirmed QR at the entrance</span></div></div>
    </div>
   </div>
-  <div class="map-card"><h3>Good food is closer than you think.</h3><p>Search for the restaurant you want to book, check directions and explore the area in Google Maps.</p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=DineFlow+restaurant" target="_blank" rel="noopener noreferrer">Open in Maps ↗</a></div>
+  <div class="map-card"><h3>Visit DineFlow</h3><p>For our location, open Google Maps. This demo searches for DineFlow.</p><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=DineFlow+restaurant" target="_blank" rel="noopener noreferrer">Click here for Google Maps ↗</a></div>
  </div>
 </section>
 </main>
-<footer><div class="container footer-inner"><div><div class="footer-brand">DineFlow</div><p>A simple restaurant reservation and management system.</p></div><p>Built with HTML, CSS, JavaScript, Python Flask and SQLite.</p><a href="#home">Back to top ↑</a></div></footer>
-<script>
-const form = document.getElementById("reservation-form");
-const message = document.getElementById("booking-message");
-const submitButton = document.getElementById("booking-submit");
-const dateInput = document.getElementById("date");
-dateInput.min = new Date().toLocaleDateString("en-CA");
-
-form.addEventListener("submit", async (event) => {
-  event.preventDefault();
-  message.className = "form-message";
-  message.textContent = "";
-  submitButton.disabled = true;
-  submitButton.textContent = "Saving request...";
-  const payload = Object.fromEntries(new FormData(form).entries());
-  try {
-    const response = await fetch("/api/reservations", {
-      method: "POST",
-      headers: {"Content-Type":"application/json", "Accept":"application/json"},
-      body: JSON.stringify(payload)
-    });
-    const result = await response.json().catch(() => ({}));
-    if (!response.ok) throw new Error(result.error || `Request failed (${response.status}).`);
-    message.textContent = result.message || "Your reservation request was saved.";
-    message.className = "form-message show success";
-    form.reset();
-    document.getElementById("restaurant_name").value = "DineFlow";
-    dateInput.min = new Date().toLocaleDateString("en-CA");
-  } catch (error) {
-    message.textContent = error instanceof TypeError
-      ? "DineFlow could not reach the Flask server. Make sure `py app.py` is still running, then refresh this page."
-      : (error.message || "Could not save your request. Please try again.");
-    message.className = "form-message show error";
-  } finally {
-    submitButton.disabled = false;
-    submitButton.textContent = "Send reservation request ↗";
-  }
-});
-</script>
+<footer><div class="container footer-inner"><div><div class="footer-brand">DineFlow</div><p>A simple restaurant reservation and management system.</p></div><p>Built with HTML, CSS, JavaScript, Python Flask and SQL.</p><a href="/admin">Staff access</a><a href="#home">Back to top ↑</a></div></footer>
+<script src="/static/dining.js"></script>
 </body>
 </html>

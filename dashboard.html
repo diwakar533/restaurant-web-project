@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<small>DINEFLOW &nbsp; / &nbsp; {{'STAFF' if staff else 'MY ACCOUNT'}}</small>
+<h1>{{'Reservation overview' if staff else 'My bookings'}}</h1>
+{% if staff %}
+<a href="/admin/check-in">Scan QR · Guest check-in ↗</a><p>All dates · {{rows|length}} requests · Times in India</p>
+<div class="stats">
+{% for key in ['Pending','Confirmed','Cancelled','Confirmed guests'] %}
+<article><span>{{key}}</span><b>{{seats if loop.last else counts[key]}}</b></article>
+{% endfor %}
+</div>
+<article class="chart"><h2>Demand by arrival time</h2><p>Pending and confirmed reservations across all dates</p>
+<div class="bars">{% for t in slots %}<div><b>{{hours[t]}}</b><i style="height:{{2+68*hours[t]/peak}}px"></i>{{t}}</div>{% endfor %}</div></article>
+{% else %}
+<p>{{session.name}} · {{session.email}} · Times in India</p>
+<p>Bookings made while signed in appear here. Refresh to see staff updates.</p>
+{% endif %}
+<div class="line"><h2>{{'Requests' if staff else 'Reservation history'}}</h2>
+<select id="filter" aria-label="Filter by status" onchange="document.querySelectorAll('[data-state]').forEach(el=>el.hidden=this.value && el.dataset.state!==this.value)">
+<option value="">All statuses</option><option>Pending</option><option>Confirmed</option><option>Cancelled</option></select></div>
+{% for r in rows %}
+<article class="ticket" data-state="{{r.status}}">
+<div><small>BOOKING #{{r.id}} · T{{r.table_id}} · {{zone(r.table_id)}}</small><h3>{{r.reservation_date}} · {{r.reservation_time}}</h3>
+{{r.guests}} {{'guest' if r.guests==1 else 'guests'}} · 90 minutes<br><a href="/receipt/{{r.id}}">View receipt ↗</a></div>
+{% if staff %}<div><strong>{{r.name}}</strong><br>{{r.phone}}<br>{{r.email}}</div>{% endif %}
+<span class="pill {{r.status}}">{{"Checked in" if r.checked_at else r.status}}</span>
+{% if not r.checked_at and future(r) and (staff or r.status!='Cancelled') %}
+<form method="post" action="{{'/admin' if staff else '/bookings/' ~ r.id ~ '/cancel'}}" {% if not staff %}onsubmit="return confirm('Cancel this reservation and release your table?')"{% endif %}>
+<input type="hidden" name="csrf" value="{{csrf}}">
+{% if staff %}<input type="hidden" name="reservation_id" value="{{r.id}}">
+<select name="status" aria-label="Status for booking {{r.id}}">{% for st in ['Pending','Confirmed','Cancelled'] %}<option {% if st==r.status %}selected{% endif %}>{{st}}</option>{% endfor %}</select>
+<button>Save</button>{% else %}<button class="quiet">Cancel booking</button>{% endif %}
+</form>{% endif %}</article>
+{% else %}<article>No reservations yet. <a href="/#booking">Book a table ↗</a></article>{% endfor %}
+{% endblock %}

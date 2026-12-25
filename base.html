@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Reservations{% endblock %} · DineFlow</title>
+<link rel="stylesheet" href="/static/portal.css">
+</head><body>
+<header><a class="brand" href="/">DineFlow</a><nav>
+{% if session.customer_id or session.admin_logged_in %}
+<a href="/#booking">Book a table</a>
+<form action="/logout" method="post"><input type="hidden" name="csrf" value="{{csrf}}"><button class="quiet">Sign out</button></form>
+{% else %}<a href="/">Back to restaurant ↗</a>{% endif %}
+</nav></header>
+<main>
+{% for message in get_flashed_messages() %}<p role="status" class="notice">{{message}}</p>{% endfor %}
+{% block content %}{% endblock %}
+</main></body></html>

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Check-in{% endblock %}
+{% block content %}
+<a href="/admin">← Reservations</a>
+<article class="pass">
+<small>STAFF &nbsp; / &nbsp; ARRIVALS</small><h2>Check a guest in</h2>
+{% if error %}<p role="alert" class="pill Cancelled">{{error}}</p>{% endif %}
+{% if r %}
+<h3>{{r.name}} · #{{r.id}}</h3><p>{{r.reservation_date}} · {{r.reservation_time}} IST<br>T{{r.table_id}} · {{zone(r.table_id)}} · {{r.guests}} guests</p>
+{% if eligible %}
+<form method="post"><input type="hidden" name="csrf" value="{{csrf}}"><input type="hidden" name="code" value="{{code}}"><button name="admit" value="yes">Confirm check-in</button></form>
+{% else %}<p class="pill Pending">Outside the check-in window. Entry opens 30 minutes before the booking and closes at the end of the 90-minute slot.</p>{% endif %}
+<a href="/admin/check-in">Scan another pass</a>
+{% else %}
+<p>Scan the guest’s QR or choose a saved image. Check the booking before admitting the party.</p>
+<video id="camera" hidden muted playsinline></video>
+<button id="start">Use camera</button>
+<label class="upload">Read QR image<input id="file" type="file" accept="image/*"></label>
+<p id="hint" role="status"></p>
+<form method="post" id="verify">
+<input type="hidden" name="csrf" value="{{csrf}}">
+<label>Or enter the code below the QR<input name="code" id="code" required maxlength="32" placeholder="32-character pass code"></label>
+<button>Verify pass</button></form>
+<script src="/static/jsQR.js"></script><script src="/static/scan.js"></script>
+{% endif %}</article>
+{% endblock %}

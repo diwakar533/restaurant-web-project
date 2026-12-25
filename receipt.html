@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Booking #{{r.id}}{% endblock %}
+{% block content %}
+<article class="pass">
+<div class="pass-top"><small>DINEFLOW &nbsp; / &nbsp; RESERVATION</small><h2>Booking #{{r.id}}</h2>
+<span class="pill {{r.status}}">{{'Checked in' if r.checked_at else r.status}}</span></div>
+<h2>{{r.name}}</h2>
+<p>{{r.reservation_date}} &nbsp; · &nbsp; {{r.reservation_time}} IST<br>Table T{{r.table_id}} · {{zone(r.table_id)}} · {{r.guests}} guest{{'s' if r.guests!=1 else ''}}<br>90 minutes · DineFlow</p>
+<div class="stub">
+{% if image %}
+<img width="222" alt="DineFlow entry QR" src="data:image/png;base64,{{image}}">
+<code>{{r.code}}</code>
+<p>Show this private pass at the entrance. Check-in opens 30 minutes before your booking and closes when your dining slot ends.</p>
+{% elif r.checked_at %}<p>Checked in at {{r.checked_at[11:16]}} IST. Enjoy your meal!</p>
+{% elif r.status=='Pending' %}<p>Your table is on hold. Refresh this receipt after staff confirm your request to see your entry QR.</p>
+<a class="noprint" href="">Refresh status</a>
+{% else %}<p>Cancelled · This receipt cannot be used for entry.</p>{% endif %}
+</div>
+{% if not r.customer_id %}<p class="noprint">Guest receipt · Keep this tab open in the same browser until confirmed. Save a copy before signing in or closing your session.</p>{% endif %}
+<button class="noprint" onclick="window.print()">Print / Save as PDF</button>
+{% if session.customer_id %}<p class="noprint"><a href="/bookings">My bookings</a></p>{% endif %}
+</article>
+{% endblock %}

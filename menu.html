@@ -1,0 +1,54 @@
+<section id="menu" class="section menu-section">
+<div class="container"><div class="section-head"><span class="eyebrow">From our kitchen</span>
+<h2>Explore the menu.</h2><p>Thirty dishes, six collections. Choose a category or browse the whole menu.</p></div>
+<div class="filters">
+<label>Category<select id="category"><option value="">All categories</option>{% for cat in menu %}<option>{{cat}}</option>{% endfor %}</select></label>
+<label>Preference<select id="diet"><option value="">All dishes</option><option value="veg">Vegetarian</option><option value="nonveg">Non-vegetarian</option></select></label>
+<span id="total" role="status">30 dishes</span></div>
+{% for cat, dishes in menu.items() %}
+<section class="collection" data-category="{{cat}}">
+<div class="category-art" role="img" aria-label="{{cat}} illustration">
+{% set n=loop.index %}
+<svg viewBox="0 0 210 170" width="205" aria-hidden="true">
+{% if n==6 %}
+<ellipse cx="106" cy="143" rx="53" ry="9" fill="#132c22" opacity=".3"/>
+<path d="M70 32h70l-10 110H80z" fill="#fff4ce"/>
+<path d="M76 52h58l-9 84H85z" fill="#f1ad39"/>
+<path d="M97 112L119 18h32" stroke="#fffaf1" stroke-width="5" fill="none"/>
+<circle cx="76" cy="47" r="23" fill="#b2cb67" stroke="#fff5c7" stroke-width="4"/>
+<path d="M76 27v40M56 47h40M62 33l28 28M62 61l28-28" stroke="#fcffc0" stroke-width="2"/>
+{% else %}
+<circle cx="106" cy="90" r="72" fill="#12251d" opacity=".25"/>
+<circle cx="103" cy="84" r="71" fill="#faf1d7"/>
+<circle cx="103" cy="84" r="60" fill="{{['#f2e5bf','#c55624','#fff5d8','#d6a052','#eda654'][n-1]}}" stroke="#ddc99b" stroke-width="2"/>
+{% if n==1 %}
+{% for y in [60,84,108] %}
+<g transform="rotate(-18 103 84)"><path d="M45 {{y}}h116" stroke="#8f5924" stroke-width="4"/>
+{% for i in range(4) %}<rect x="{{58+i*24}}" y="{{y-11}}" width="21" height="21" rx="5" fill="{{['#d65721','#779342','#f49836','#a63e1e'][i]}}"/>{% endfor %}</g>
+{% endfor %}
+{% elif n==2 %}
+<path d="M70 70q16-35 45-17t16 54q-10 23-39 12t-20-34q14-29 38-9t-5 22" fill="none" stroke="#ffeabd" stroke-width="5"/>
+{% elif n==3 %}
+{% for i in range(105) %}<ellipse transform="rotate({{i*137}} 103 84)" cx="{{109+i%49}}" cy="84" rx="5" ry="2" fill="{{['#d19836','#e8c477','#ed8723','#f7e7b8'][i%4]}}"/>{% endfor %}
+{% elif n==4 %}
+{% for i in range(15) %}<ellipse cx="103" cy="84" rx="54" ry="{{12+i*2}}" transform="rotate({{i*73}} 103 84)" stroke="#ffde82" stroke-width="3" fill="none"/>{% endfor %}
+{% else %}
+{% for x,y in [(80,68),(123,68),(102,106)] %}<circle cx="{{x}}" cy="{{y}}" r="20" fill="#8b361a"/><circle cx="{{x-5}}" cy="{{y-7}}" r="6" fill="#d57730"/>{% endfor %}
+{% endif %}
+{% for i in range(9) %}<ellipse transform="rotate({{i*137}} 103 84)" cx="{{118+(i*13)%39}}" cy="84" rx="6" ry="3" fill="{{['#457039','#93ad48','#ffda87'][i%3]}}"/>{% endfor %}
+{% endif %}
+</svg>
+<small>0{{n}} / 06</small><h3>{{cat}}</h3></div>
+<div class="plates">{% for name,description,price,veg in dishes %}
+<article class="plate" data-diet="{{'veg' if veg else 'nonveg'}}"><span class="food-type" title="{{'Vegetarian' if veg else 'Non-vegetarian'}}">{{'●' if veg else '▲'}}</span>
+<div><h4>{{name}}</h4><p>{{description}}</p></div><strong>₹{{price}}</strong></article>
+{% endfor %}</div></section>
+{% endfor %}
+<p id="empty" hidden>No matches in this category. Try all dishes.</p></div></section>
+<section id="specials" class="section"><div class="container">
+<div class="section-head"><span class="eyebrow">Special offers</span><h2>A little extra at the table.</h2><p>Sample offers for this demo. Ask staff about a single offer when you arrive.</p></div>
+<div class="menu-grid">
+{% for title,desc in [('20% off','Weekend dinners before 6 PM'),('Family feast · ₹999','A sharing menu for four'),('Birthday dessert','One complimentary sweet on your birthday'),('Dinner for two · ₹799','Two mains and two coolers'),('Two for one','Weekday coolers from 5 to 6 PM')] %}
+<article class="offer"><small>DINING SPECIAL &nbsp; / &nbsp; 0{{loop.index}}</small><h3>{{title}}</h3><p>{{desc}}</p></article>
+{% endfor %}
+</div></div></section>

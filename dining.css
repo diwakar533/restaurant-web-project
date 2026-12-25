@@ -1,0 +1,49 @@
+.filters,.legend{display:flex;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:20px}
+.filters label{font-weight:600;font-size:.85rem}
+.filters select,#auto{border:1px solid #d4cebe;border-radius:12px;padding:10px;color:#22432f;background:#fffdf7;margin-left:8px}
+#total{margin-left:auto}
+.collection{display:grid;grid-template-columns:30% 1fr;margin-bottom:22px;border-radius:23px;background:#fffdf7;overflow:hidden}
+.category-art,.offer{background:#244634;color:#fff8e4;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px}
+.category-art svg{max-width:100%}
+.category-art small,.offer small{font-size:.72rem;letter-spacing:2px;color:#f3ce89}
+.category-art h3,.offer h3,.details{font:600 1.65rem Georgia,serif;margin:10px 0}
+.collection:nth-of-type(even) .category-art,.offer:nth-child(even){background:#713d27}
+.plates{padding:8px 4%}
+.plate{display:grid;grid-template-columns:auto 1fr auto;gap:12px;padding:17px 0;align-items:baseline}
+.plate+.plate{border-top:1px solid var(--line)}
+.plate p,.steps,#availability,#choice{line-height:1.55;font-size:.92rem}
+.plate p{color:#626757;margin:4px 0 0}
+.plate h4{font-size:1.06rem;margin:0}
+.food-type{color:#287248}.plate[data-diet=nonveg] .food-type{color:#ad482d}
+.offer{min-height:175px;border-radius:20px;text-align:center}
+.offer p{margin:0;line-height:1.5}
+.steps{padding-left:20px}.steps li{padding-left:6px}
+#availability,#choice{margin:15px 0;color:#33563d}
+#availability button{margin:4px;padding:9px}
+#plan{background:#f5f0e4;border-radius:18px;padding:15px;text-align:center}
+.legend{gap:10px;justify-content:center;font-size:.75rem}
+.legend span:before{content:"";display:inline-block;background:#337559;border-radius:50%;width:9px;height:9px;margin-right:4px}
+.legend span:nth-child(2):before{background:#b85345}.legend span:nth-child(3):before{background:#d9ad42}.legend span:last-child:before{background:#acaea5}
+#floor section{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+#floor h4{grid-column:1/-1;font:600 1.15rem Georgia;margin:8px;color:#304b39}
+#floor button{border:1px solid #cec8b5;border-radius:14px;color:#296449;background:#fffcf3;padding:16px 1px 8px;transition:transform .2s,background .2s;animation:arrive .3s ease-out}
+#floor button:enabled:hover{transform:translateY(-4px)}
+#floor button:disabled{cursor:default;color:#72766e;background:#ecebe6}
+#floor button[data-state=Reserved]{color:#a13e30;background:#ffe6dc}
+#floor button[aria-pressed=true]{background:#ffe3a2;color:#654a11;border-color:#a58632;box-shadow:0 0 0 1px #987018}
+#floor button small{font-size:.73rem;display:block}
+.tabletop{position:relative;background:currentColor;display:grid;place-items:center;width:40px;height:40px;margin:0 auto 13px;border-radius:50%;font:bold 14px system-ui}
+.tabletop:before{content:"";position:absolute;inset:2px;background:#fffdf6;border-radius:50%;z-index:-1}
+.tabletop{isolation:isolate;background:transparent;border:1px solid}
+.tabletop i{position:absolute;width:11px;height:5px;border-radius:4px;background:currentColor;top:calc(50% - 2.5px);left:calc(50% - 5.5px)}
+.form-message a{display:block;text-decoration:underline;font-weight:700;margin-top:10px}
+[hidden]{display:none!important}
+@keyframes arrive{from{opacity:.4;transform:translateY(6px)}}
+@media(max-width:680px){.collection{grid-template-columns:1fr}.category-art{flex-direction:row;gap:12px;padding:10px}.category-art svg{width:78px}.category-art small{display:none}.category-art h3{font-size:1.3rem}.filters label{display:flex;justify-content:space-between;width:100%;align-items:center}#plan{padding:8px}#floor button small{font-size:.65rem}.booking-card{padding:16px}}
+@media(max-width:380px){#floor section{grid-template-columns:repeat(2,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.subnav{display:none}
+@media(max-width:1050px){
+ .subnav{display:flex;gap:19px;padding:0 5% 10px;font-size:13px;overflow:auto;white-space:nowrap;scrollbar-width:thin}
+ html{scroll-padding-top:125px}
+}
